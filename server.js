@@ -27,7 +27,7 @@ const ROOT_DIR = __dirname;
 // (FFX_PASS নামেও কাজ করবে)
 // GitHub সেট না থাকলে ছবি ও সেটিংস লোকাল DATA_DIR এ (না দিলে ./data) সেভ হবে
 // ---------------------------------------------------------------
-const ADMIN_PASSWORD = (process.env['FFX-PASS'] || process.env.FFX_PASS || '1122Rs33z86').trim();
+const ADMIN_PASSWORD = process.env['FFX-PASS'] || process.env.FFX_PASS || '';
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT_DIR, 'data'));
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const CONFIG_FILE = path.join(DATA_DIR, 'config.json');
@@ -449,4 +449,6 @@ setInterval(function () {
   fails.forEach(function (v, k) { if (now - v.first > LOCK_MS) fails.delete(k); });
 }, 5 * 60 * 1000).unref();
 
-// --------------------------------------------------------------
+// ---------------------------------------------------------------
+// HELPERS
+// ----
